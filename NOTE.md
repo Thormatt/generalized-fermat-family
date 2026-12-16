@@ -43,9 +43,16 @@ Corrections are welcome.
 
 ## Checks performed
 
-Checks on this release are in progress and will be recorded here:
+Done on the files of this release (macOS, Apple silicon, Lean 4.36.0), in a copy where the two class-field laws in `Bridge/` are replaced by `sorry` placeholders, so that the outside library is not compiled here:
+
+| Check | Result |
+|---|---|
+| `lake build Challenge Solution` (1,905 project modules) | PASS; the only `sorry` warnings are the two placeholders and the three Challenge statements |
+| `lake comparator` (Lean kernel and nanoda) with `comparator.json` | Rejected with `Illegal axiom detected: 'sorryAx'`, as expected from the placeholders |
+| `lake comparator` restricted to `q_dvd_abc`, which does not use the laws | PASS: both kernels accept, "Your solution is okay!" |
+
+Still to be recorded here:
 - Palomar's reusable verification workflow, run on this repository's commit (`.github/workflows/palomar-preflight.yml`);
-- a local build in which the two class-field laws are replaced by placeholders, with `lake comparator` expected to reject only the placeholders;
 - `repro/reproduce.sh`.
 
 Earlier, on the workbench, the same proof modules were checked as follows. The 242 pairs and the transfer to the two laws were kernel-checked in a networkless Linux virtual machine together with ClassFieldTheory at `dd6dad1`, and replayed module by module with `leanchecker` on macOS. (7, 7, 113) was checked the same way. The two laws were proved from the library in the same Linux environment, with only `propext`, `Classical.choice` and `Quot.sound`.
