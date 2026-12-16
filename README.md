@@ -35,7 +35,7 @@ The 242 pairs other than (7, 113) come from one criterion, `Proofs.Beal.Variable
 
 `comparator.json` configures `lake comparator`, which checks that `Solution` proves exactly the statements of `Challenge`, with the same definition of `pairs` and with only the axioms `propext`, `Classical.choice` and `Quot.sound`, using both the Lean kernel and nanoda.
 
-Building needs [elan](https://github.com/leanprover/elan), git, and a machine that can compile the ClassFieldTheory library (about 1,100 modules) as well as the 1,905 modules here; prebuilt Mathlib is fetched with `lake exe cache get`.
+Building needs [elan](https://github.com/leanprover/elan), git, and a machine that can compile the ClassFieldTheory library (about 1,100 modules) as well as the 1,907 modules here; prebuilt Mathlib is fetched with `lake exe cache get`.
 
 ```sh
 lake exe cache get

@@ -47,7 +47,7 @@ Done on the files of this release (macOS, Apple silicon, Lean 4.36.0), in a copy
 
 | Check | Result |
 |---|---|
-| `lake build Challenge Solution` (1,905 project modules) | PASS; the only `sorry` warnings are the two placeholders and the three Challenge statements |
+| `lake build Challenge Solution` (the 1,902 proof modules, the two placeholders, Challenge and Solution) | PASS; the only `sorry` warnings are the two placeholders and the three Challenge statements |
 | `lake comparator` (Lean kernel and nanoda) with `comparator.json` | Rejected with `Illegal axiom detected: 'sorryAx'`, as expected from the placeholders |
 | `lake comparator` restricted to `q_dvd_abc`, which does not use the laws | PASS: both kernels accept, "Your solution is okay!" |
 
