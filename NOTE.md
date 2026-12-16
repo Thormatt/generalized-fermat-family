@@ -51,8 +51,8 @@ Done on the files of this release (macOS, Apple silicon, Lean 4.36.0), in a copy
 | `lake comparator` (Lean kernel and nanoda) with `comparator.json` | Rejected with `Illegal axiom detected: 'sorryAx'`, as expected from the placeholders |
 | `lake comparator` restricted to `q_dvd_abc`, which does not use the laws | PASS: both kernels accept, "Your solution is okay!" |
 
-Still to be recorded here:
-- Palomar's reusable verification workflow, run on this repository's commit (`.github/workflows/palomar-preflight.yml`);
-- `repro/reproduce.sh`.
+Palomar's reusable verification workflow (pipeline commit `371b102`, profile `palomar-standard-v1`, a GitHub-hosted Linux runner), run on commit `ac8045c` of this repository: **PASS** ([run 49900917282](https://github.com/Thormatt/generalized-fermat-family/actions/runs/49900917282), 2026-12-16). It built ClassFieldTheory at `dd6dad1`, the bridge modules (`guestPrincipal`, `guestDetect`, `NyllPrincipal.principal` and `NyllPrincipal.integral` each report only `propext`, `Classical.choice` and `Quot.sound`) and `Solution`, and `lake comparator` reported "Your solution is okay!" for all three theorems, with the definition of `pairs` checked. The proof files have not changed since that commit.
+
+`repro/reproduce.sh` compiles the ClassFieldTheory library from source; we have run it only through the workflow above, not on our own machine.
 
 Earlier, on the workbench, the same proof modules were checked as follows. The 242 pairs and the transfer to the two laws were kernel-checked in a networkless Linux virtual machine together with ClassFieldTheory at `dd6dad1`, and replayed module by module with `leanchecker` on macOS. (7, 7, 113) was checked the same way. The two laws were proved from the library in the same Linux environment, with only `propext`, `Classical.choice` and `Quot.sound`.
