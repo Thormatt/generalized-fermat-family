@@ -21,7 +21,7 @@ The fixed-signature literature (surveys by Bennett–Mihăilescu–Siksek 2016, 
 
 These claim results that would include all 243 pairs:
 - Mihăilescu, *The strong Fermat-Catalan equation*, arXiv:2509.18275 (2025), Theorem 1: no non-trivial primitive solutions of x^p + y^p = z^q for distinct odd primes p > 3 and q.
-- Zhou, arXiv:2510.05448 (2025, v2 December 2026), via inter-universal Teichmüller theory. We saw only parts of it.
+- Zhou, arXiv:2510.05448v1 (October 2025), via inter-universal Teichmüller theory. The current version (v2, December 2026) presents bounds and leaves further families to later work. We saw only parts of it.
 - OpenAI, a Lean formalization of the full Beal conjecture published in the repository openai/math (pull request #9, December 2026). We have not examined or built it.
 - Several December 2026 preprints derive the Beal conjecture from an explicit abc inequality, which is unproved.
 
