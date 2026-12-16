@@ -19,13 +19,13 @@ The fixed-signature literature (surveys by Bennett–Mihăilescu–Siksek 2016, 
 
 ## Broad unrefereed claims
 
-These claim results that would include all 243 pairs:
+These claim results that would include all 243 pairs. The first has a machine-checked Lean proof; the others do not:
+- OpenAI, a Lean formalization of the full Beal conjecture in the repository openai/math (commit d8a83e9, December 2026), with an unrefereed manuscript that OpenAI says uses a different argument. Andrew Sutherland independently checked the Lean proof (https://math.mit.edu/~drew/beal/, 15 December 2026): it builds, every module passes kernel replay, `lake comparator` with several independent kernels accepts it, and it uses only the standard axioms. If that holds, every theorem here except `q_dvd_abc` is a special case of it. We have not checked it ourselves.
 - Mihăilescu, *The strong Fermat-Catalan equation*, arXiv:2509.18275 (2025), Theorem 1: no non-trivial primitive solutions of x^p + y^p = z^q for distinct odd primes p > 3 and q.
 - Zhou, arXiv:2510.05448v1 (October 2025), via inter-universal Teichmüller theory. The current version (v2, December 2026) presents bounds and leaves further families to later work. We saw only parts of it.
-- OpenAI, a Lean formalization of the full Beal conjecture published in the repository openai/math (pull request #9, December 2026). We have not examined or built it.
 - Several December 2026 preprints derive the Beal conjecture from an explicit abc inequality, which is unproved.
 
-They are not refereed or widely accepted, and they are not counted as solutions here. These proofs are independent of their arguments.
+None of them is refereed. These proofs are independent of their arguments.
 
 ## The q ∣ abc theorem
 
@@ -37,7 +37,7 @@ The closest precedent we found is Mihăilescu's unrefereed preprint *A Cylcotomi
 
 - The survey was done by an AI agent (Gemini) and spot-checked by a second agent (Claude), who read BCDF II Theorem 1.4 in full. Zhou v2, the Mocanu–Freitas preprint, several surveys and Mihăilescu's 2007 preprint were read only in part or through summaries.
 - Forward-citation searches were run for the (7, 7, q) family and some small pairs, not for every one of the 242 other pairs.
-- The OpenAI formalization appeared one day before this survey. Its status is changing.
+- The OpenAI formalization appeared two days before this note. Its status may change.
 
 Corrections are welcome.
 
