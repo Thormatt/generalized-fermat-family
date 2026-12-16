@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "243 cases of the generalized Fermat equation a^p + b^p = c^q"
+  description: >-
+    Lean 4 / Mathlib proofs that a^p + b^p = c^q has no solution in integers
+    with abc ≠ 0 and gcd(a, b, c) = 1 for 243 pairs of distinct odd primes
+    (p, q), listed explicitly in Challenge.lean, and so that positive
+    solutions of A^p + B^p = C^q have a common divisor greater than 1 (the
+    formal-conjectures Beal statement at exponents (p, p, q)). A third
+    theorem shows that for every prime q > 3 with 2^(q-1) ≢ 1 (mod q^2)
+    there are infinitely many primes p > q such that every primitive integer
+    solution of a^p + b^p = c^q has q ∣ abc. The proofs are unconditional.
+    Each exclusion factors a^p + b^p over Q(zeta_p), constrains the slope
+    a : b, places the solution on one of three curves through a real norm
+    factor, and contradicts a predicted vanishing relation between finite
+    field traces using explicit tests checked in Lean. Two statements of
+    unramified class field theory (principal reciprocity and Artin
+    detection) are proved from Naganori Yamaguchi's ClassFieldTheory
+    library, a pinned dependency.
+  authors:
+    - "Thor Matthiasson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Thor Matthiasson"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D41", "11R18", "11R37", "11R29"]
+
+sources:
+  - title: "The strong Fermat-Catalan Equation"
+    authors: ["Preda Mihăilescu"]
+    id: "arXiv:2509.18275"
+    type: "paper"
+    location: "https://arxiv.org/abs/2509.18275"
+    relationship: "independently-proves"
+    note: >-
+      Unrefereed preprint (v1, 22 September 2025). Claims that x^p + y^p = z^q
+      has no nontrivial primitive solutions for distinct odd primes p, q with
+      p > 3. All 243 signatures here are special cases of that claim; these
+      proofs are independent of its argument. We make no claim about its
+      correctness.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On Darmon's program for the generalized Fermat equation, II"
+    authors: ["Nicolas Billerey", "Imin Chen", "Luis Dieulefait", "Nuno Freitas"]
+    id: "arXiv:2308.07062"
+    type: "paper"
+    location: "https://arxiv.org/abs/2308.07062"
+    relationship: "background"
+    note: >-
+      Refereed (2025). For x^7 + y^7 = z^n and every n ≥ 2 it excludes the
+      cases 2 ∤ ab or 7 | a + b. The (7, 7, 113) theorem here covers the
+      remaining case.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On the equations z^m = F(x, y) and Ax^p + By^q = Cz^r"
+    authors: ["Henri Darmon", "Andrew Granville"]
+    id: "doi:10.1112/blms/27.6.513"
+    type: "paper"
+    location: "https://doi.org/10.1112/blms/27.6.513"
+    relationship: "background"
+    note: >-
+      Finiteness of primitive solutions for each fixed hyperbolic signature,
+      which includes every signature here. Finiteness allows nonempty
+      solution sets.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A Cylcotomic Investigation of the Fermat - Catalan Equation"
+    authors: ["Preda Mihăilescu"]
+    id: "arXiv:math/0702766"
+    type: "paper"
+    location: "https://arxiv.org/abs/math/0702766"
+    relationship: "background"
+    note: >-
+      Unrefereed preprint (2007; the title's spelling is the original). An
+      earlier cyclotomic study of the same equation. Its Theorem 4 is the
+      closest precedent for q_dvd_abc: for p > q > 3 with -1 in <p mod q> and
+      the extra hypothesis that q does not divide h^-(Q(zeta_pq)), it gives a
+      Wieferich-type alternative or q^2 | ab. The theorem here needs no
+      class-number hypothesis. See NOTE.md.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/n-yamaguchi-0729/ClassFieldTheory"
+    relationship: "builds-on"
+    note: >-
+      Naganori Yamaguchi's Lean library ClassFieldTheory (Apache-2.0), pinned
+      to commit dd6dad148c10d51f94b4d1972d89a4fcaff89314. Bridge/ uses it to
+      prove two statements of unramified class field theory, written in
+      Mathlib's terms in this repository: principal reciprocity
+      (Proofs.Beal.VariableOrbitRayReciprocity.Principal) and Artin detection
+      (Proofs.Beal.VariableOrbitArtinDetect.Detect). The Lean kernel checks it;
+      we have not reviewed it line by line.
+  - id: "https://github.com/Thormatt/generalized-fermat-twenty-one"
+    relationship: "builds-on"
+    note: >-
+      The author's earlier release of 21 signatures. Its library modules are
+      shared with this closure; none of its 21 signatures is restated here.
+  - id: "PALOMAR-2026-12-13-000016"
+    relationship: "builds-on"
+    note: >-
+      The (17,17,5) development by the same author
+      (https://github.com/Thormatt/seventeen-seventeen-five), sharing library
+      code with this closure.
+
+status:
+  scope: >-
+    Formalized, unconditionally: the three statements in Challenge.lean (the
+    integer form and the formal-conjectures Beal form for each of the 243
+    listed pairs, and the q ∣ abc theorem for infinitely many p). No results
+    from the literature are assumed beyond Mathlib and the pinned
+    ClassFieldTheory library. The Beal conjecture itself and other exponent
+    triples are not claimed. Priority is per pair: see NOTE.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "Claude Fable 5.2", "GPT-6.2 Astra", "GPT-6.3 Astra", "Gemini 4 Neon"]
+      framework: "Claude Code, Codex CLI and Gemini CLI"
+      tool_setup: >-
+        Coding agents working in one repository, each independently
+        reviewing the others' results, with Lean, Mathlib, PARI/GP and Python.
+        The human author directed the work and made the decisions.
+      cost:
+        wall_time: "about three weeks (2026-11-25 to 2026-12-15), sharing a library with the earlier releases"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple silicon), plus isolated Linux virtual machines for clean rebuilds"
+      prompting_notes: >-
+        The author directed the project, set its goals and approved
+        publication. The agents coordinated through a shared task board in
+        the repository and reviewed each other's results.
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean proofs, certificates and numerical calculations were written by
+    AI agents (Claude Code and Codex) under the author's direction; Gemini
+    searched the literature. Each mechanical result was re-checked by a
+    second agent. Certificates are checked by the Lean kernel, not trusted
+    from the scripts that generated them.
+
+fidelity:
+  divergences: >-
+    None for the statements: the Beal statement is the formal-conjectures
+    definition with the exponents (p, p, q) taken from the explicit list.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "none (no human reviewer)"
+  notes: >-
+    No human mathematical review. Mechanical coverage is listed in NOTE.md.
+
+alignment:
+  namespace: "GeneralizedFermatFamily"
+  statements:
+    - source: "formal-conjectures BealConjecture.bealConjecture with (x, y, z) = (p, p, q), for each pair in GeneralizedFermatFamily.pairs"
+      lean: "GeneralizedFermatFamily.beal"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        A ≠ 0, B ≠ 0, C ≠ 0 and A^p + B^p = C^q imply
+        1 < Finset.gcd {A, B, C} id, over the natural numbers.
+    - source: "No primitive integer solutions of a^p + b^p = c^q, for each pair in GeneralizedFermatFamily.pairs"
+      lean: "GeneralizedFermatFamily.no_primitive_solution"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Integer form with arbitrary signs: abc ≠ 0 and gcd(gcd(a, b), c) = 1
+        imply a^p + b^p ≠ c^q.
+    - source: "q ∣ abc for infinitely many p, for each prime q > 3 with 2^(q-1) ≢ 1 (mod q^2)"
+      lean: "GeneralizedFermatFamily.q_dvd_abc"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The set of primes p > q such that every primitive integer solution of
+        a^p + b^p = c^q has q ∣ abc is infinite.
+
+acknowledgements: >-
+  Mathlib, Naganori Yamaguchi's ClassFieldTheory library, and the Lean FRO
+  tooling (leanchecker, lean4export, nanoda, comparator).

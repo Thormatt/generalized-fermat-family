@@ -1,0 +1,51 @@
+# Prior work and checks
+
+Notation: (p, p, q) means a^p + b^p = c^q. A negative search ("none found") is evidence, not proof, that no earlier result exists. No claim of priority is made beyond what this note states.
+
+## The 243 exclusions
+
+| Pairs | Strongest prior result found | Refereed? | What the Lean proof adds |
+|---|---|---|---|
+| (7, 7, 113) | Partial: no non-trivial primitive solutions with 2 ∤ ab or 7 ∣ a + b (Billerey–Chen–Dieulefait–Freitas, "BCDF II", Math. Comp. 94 (2025), arXiv:2308.07062, Thm 1.4(1)). Dahmen–Siksek (2014) treat (7, 7, q) only for q < 100 | yes | Removes the residual case 2 ∣ ab, 7 ∤ a + b |
+| The other 242 pairs (p from 17 to 199) | None found | — | Settles cases with no earlier concrete result found |
+
+**Results that do not give these cases.** Several theorems cover ranges that include our exponents but give no explicit bound below 200, so they settle none of the pairs:
+- Billerey–Chen–Dieulefait–Freitas, Proc. AMS 145 (2017), arXiv:1605.02198: for regular q ≥ 5, no solutions with q ∣ ab and 2 ∤ ab once p exceeds an uncomputed constant C(q).
+- Mocanu, Res. Number Theory 9 (2023), arXiv:2212.10627, and Mocanu–Freitas (December 2026 preprint): solutions with 2 ∣ c, for fixed p under class-number conditions, once q exceeds an ineffective bound.
+- Kara–Mocanu–Özman, Indag. Math. 37 (2026), arXiv:2404.07319: conditional on the weak Frey–Mazur conjecture, with ineffective constants (their Remark 1.4).
+- Jha–Sahoo, Ramanujan J. (2025), arXiv:2502.09892: asymptotic, with an ineffective threshold.
+
+The fixed-signature literature (surveys by Bennett–Mihăilescu–Siksek 2016, Bennett–Chen–Dahmen–Yazdani 2015, Ratcliffe–Grechuk 2025, Chen–Koutsianas 2025) lists no solved or partially solved (p, p, q) with p ≥ 17 and q ≥ 7, as far as we found. Results for p ∈ {5, 11, 13} or q ∈ {2, 3, 5} (Darmon–Merel, Stoll, BCDF I, Best–Dahmen–Freitas, Chen–Koutsianas, Jaswal) do not involve any of the 243 pairs.
+
+## Broad unrefereed claims
+
+These claim results that would include all 243 pairs:
+- Mihăilescu, *The strong Fermat-Catalan equation*, arXiv:2509.18275 (2025), Theorem 1: no non-trivial primitive solutions of x^p + y^p = z^q for distinct odd primes p > 3 and q.
+- Zhou, arXiv:2510.05448 (2025, v2 December 2026), via inter-universal Teichmüller theory. We saw only parts of it.
+- OpenAI, a Lean formalization of the full Beal conjecture published in the repository openai/math (pull request #9, December 2026). We have not examined or built it.
+- Several December 2026 preprints derive the Beal conjecture from an explicit abc inequality, which is unproved.
+
+They are not refereed or widely accepted, and they are not counted as solutions here. These proofs are independent of their arguments.
+
+## The q ∣ abc theorem
+
+`q_dvd_abc` says that for every prime q > 3 with 2^(q−1) ≢ 1 (mod q²), infinitely many primes p > q have q ∣ abc for every primitive integer solution of a^p + b^p = c^q.
+
+The closest precedent we found is Mihăilescu's unrefereed preprint *A Cylcotomic Investigation of the Fermat - Catalan Equation* (arXiv:math/0702766, 2007), Theorem 4. For p > q > 3 with −1 ∈ ⟨p mod q⟩, it assumes in addition that q does not divide the relative class number h⁻(Q(ζ_pq)). Under that hypothesis it concludes either a Wieferich-type congruence for one of 2, p, 2^(p−1)p^p, or a case including q² ∣ ab and p ∤ c. The primes p used here satisfy p ≡ −1 (mod q), and the theorem here needs no class-number hypothesis. We found no result giving that class-number condition for infinitely many p. The same preprint's Theorem 2 gives a congruence restriction on solutions under the hypothesis q ∤ h⁻_p.
+
+## Known limits of this survey
+
+- The survey was done by an AI agent (Gemini) and spot-checked by a second agent (Claude), who read BCDF II Theorem 1.4 in full. Zhou v2, the Mocanu–Freitas preprint, several surveys and Mihăilescu's 2007 preprint were read only in part or through summaries.
+- Forward-citation searches were run for the (7, 7, q) family and some small pairs, not for every one of the 242 other pairs.
+- The OpenAI formalization appeared one day before this survey. Its status is changing.
+
+Corrections are welcome.
+
+## Checks performed
+
+Checks on this release are in progress and will be recorded here:
+- Palomar's reusable verification workflow, run on this repository's commit (`.github/workflows/palomar-preflight.yml`);
+- a local build in which the two class-field laws are replaced by placeholders, with `lake comparator` expected to reject only the placeholders;
+- `repro/reproduce.sh`.
+
+Earlier, on the workbench, the same proof modules were checked as follows. The 242 pairs and the transfer to the two laws were kernel-checked in a networkless Linux virtual machine together with ClassFieldTheory at `dd6dad1`, and replayed module by module with `leanchecker` on macOS. (7, 7, 113) was checked the same way. The two laws were proved from the library in the same Linux environment, with only `propext`, `Classical.choice` and `Quot.sound`.

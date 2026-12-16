@@ -1,0 +1,122 @@
+module
+
+public import Proofs.Beal.VariableOrbitJacobiTrace
+public import Proofs.Beal.VariableOrbitJacobiAxisTest
+public import Proofs.Beal.VariableOrbitRaySmallCriterion
+import Mathlib.Tactic
+
+/-! # Use one signed square score instead of two trace tests and a parity restriction -/
+
+@[expose] public section
+namespace Proofs.Beal.VariableOrbitJacobiScore
+noncomputable section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 6000
+
+open NumberField VariableWitt VariableAmbient VariableDescent VariableLocalization
+open VariableRealFactor VariableSubstitution VariableCusp VariableCover VariableCharacter
+open VariableAwayAssembly (f real real_compat embed f_embed integers)
+open VariableAwayJointDisk (curve beta beta_square scalar)
+open VariableSplitWitt (disk TestAt origin)
+open VariableSplitWittDisk
+set_option maxHeartbeats 2800000
+set_option maxRecDepth 7500
+
+variable {p q : ℕ} [hp : Fact p.Prime] [hq : Fact q.Prime]
+variable (E : Type) [Field E] [NumberField E] [IsCyclotomicExtension {p*q} ℚ E]
+variable {K : Type} [Field K] [Finite K] [CharP K q] [Algebra (ZMod q) K] {w : K}
+variable {B : Type*} [Field B] [NumberField B] [IsCyclotomicExtension {p} ℚ B]
+  [IsCMField B] {v : B}
+variable (h : VariableAwayFields.Range p q) (hv : IsPrimitiveRoot v p) (br : Branch)
+    (odd : Odd q) (hw : IsPrimitiveRoot w p)
+
+
+open VariableAwayFields (product_primitive z xi z_primitive xi_primitive)
+open VariableAwayAssembly (f_z f_xi)
+open VariableExclusion (powerClass)
+open IsDedekindDomain
+open VariableSplitTameCriterion (Admissible)
+local notation "θ" => VariableAwayFields.j E h
+local notation "β₀" => beta E h hv br
+open VariableOrbitRayOrbitSum (phase primitive)
+open VariableOrbitRayTraceRow (Principal)
+open VariableOrbitRayTraceModel (Weighted)
+local notation "U" => (ZMod p)ˣ
+variable {M : Type} [Field M] [Finite M] [CharP M q] (i : K →+* M)
+open VariableSplitWitt (Shift)
+open VariableSplitAssembly (generator reads)
+open VariableOrbitRayAxis (ray)
+local notation "wd" => fun d : U => phase w (d:ZMod p)
+local notation "hd" => fun d : U => primitive hw (Units.ne_zero d)
+local notation "hi" => fun d : U => IsPrimitiveRoot.map_of_injective (primitive hw (Units.ne_zero d)) (RingHom.injective i)
+variable [Fact (Odd q)]
+
+open VariableOrbitRayTame (gal delta delta_r)
+open VariableOrbitRayCurve (sd tame_beta)
+open VariableOrbitRayTraceBranch (small)
+open VariableAwayFields (degree_coprime r)
+open VariableOrbitRayKernel (Line)
+open VariableSplitTameArithmetic (Blocked)
+variable {g : ℕ} (gen : IsPrimitiveRoot (g:ZMod q) (q-1))
+
+open VariableOrbitRayTraceApplication (Tests)
+set_option maxHeartbeats 4600000
+set_option maxRecDepth 8800
+open VariableMultiples (Excluded)
+open VariableRealUnit (UnitDetection)
+open VariableOrbitRayTraceInteger (Entry)
+open VariableOrbitRayTraceProfile (Axis Infinity)
+open VariableOrbitRayTraceSolves (Inputs)
+
+local notation "degreeK" => Module.finrank (ZMod q) K
+
+
+open VariableOrbitJacobiLinear (Certificate)
+
+open VariableOrbitJacobiAxisFold (score)
+open VariableOrbitRaySmallTests (Early)
+open VariableOrbitRaySmallCriterion (Witness inputs)
+
+structure Ready (L : ℕ → ℕ) : Prop where
+  weights : Certificate q (-1:U) L
+  slope : p < q → VariableAwaySlope.Sound p q
+  sieve : VariableDiagonalSieve.Tests hv q
+  classes : NormClasses q B
+  detect : UnitDetection q B
+  degree : orderOf (q:ZMod p)=degreeK
+  recip : Principal p degreeK E
+  axis : ∃ y : ZMod p, score q degreeK y≠0
+  visible : ∀ t d, Shift h t odd ((hd) d)
+  early : ∀ t, Early E h hv t hw gen
+  blocks : ∀ t, Witness E h hv t hw gen
+
+variable {L : ℕ → ℕ}
+
+omit [Fact (Odd q)] in
+theorem degree (H : Ready E h hv odd hw gen L) : Odd degreeK := by
+  obtain ⟨y,ne⟩ := H.axis
+  exact Nat.not_even_iff_odd.mp fun ev => ne (VariableOrbitJacobiAxisFold.even ev y)
+
+omit [Fact (Odd q)] in
+theorem ready (H : Ready E h hv odd hw gen L) :
+    VariableOrbitJacobiTrace.Ready E h hv odd hw gen L :=
+  ⟨H.weights,H.slope,H.sieve,H.classes,H.detect,H.degree,degree E h hv odd hw gen H,H.recip,
+    (VariableOrbitJacobiAxisTest.criterion h.ne.symm odd H.degree H.weights).mpr H.axis,
+    H.visible,fun t => inputs E h hv t hw gen (H.early t) (H.blocks t)⟩
+
+theorem integer (H : Ready E h hv odd hw gen L) : Excluded p q :=
+  VariableOrbitJacobiTrace.integer E h hv odd hw gen (ready E h hv odd hw gen H)
+
+theorem multiples (H : Ready E h hv odd hw gen L) {A D C x y z' : ℕ}
+    (a : A≠0) (b : D≠0) (c : C≠0)
+    (sig : (p ∣ x ∧ p ∣ y ∧ q ∣ z') ∨ (q ∣ x ∧ p ∣ y ∧ p ∣ z') ∨
+      (p ∣ x ∧ q ∣ y ∧ p ∣ z'))
+    (eq : A^x + D^y = C^z') : 1 < Finset.gcd {A,D,C} id :=
+  VariableMultiples.multiples (integer E h hv odd hw gen H)
+    (hp.out.odd_of_ne_two h.odd.ne') a b c sig eq
+
+#print axioms integer
+#print axioms multiples
+
+end
+end Proofs.Beal.VariableOrbitJacobiScore

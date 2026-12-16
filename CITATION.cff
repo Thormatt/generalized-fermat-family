@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "243 cases of the generalized Fermat equation a^p + b^p = c^q, machine-checked in Lean"
+abstract: >-
+  Unconditional Lean 4 / Mathlib proofs that a^p + b^p = c^q has no solution
+  in integers with abc ≠ 0 and gcd(a, b, c) = 1 for 243 pairs of distinct odd
+  primes (p, q), listed in Challenge.lean, with p from 17 to 199 and the
+  single pair (7, 113). Each implies the formal-conjectures Beal statement at
+  exponents (p, p, q). A third theorem shows that for every prime q > 3 with
+  2^(q-1) ≢ 1 (mod q^2) there are infinitely many primes p > q such that every
+  primitive integer solution of a^p + b^p = c^q has q ∣ abc. Two statements of
+  unramified class field theory are proved from Naganori Yamaguchi's
+  ClassFieldTheory library (pinned). The proofs were written by AI coding
+  agents (Claude Code and Codex) under the author's direction, with
+  literature searches by Gemini, and have had no human mathematical review.
+  All 243 cases are covered by a broader claim in an unrefereed preprint
+  (Mihăilescu, arXiv:2509.18275); these proofs are independent of its
+  argument.
+authors:
+  - given-names: Thor
+    family-names: Matthiasson
+license: Apache-2.0
+repository-code: "https://github.com/Thormatt/generalized-fermat-family"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - generalized Fermat equation
+  - Beal conjecture
+version: "1.0.0"

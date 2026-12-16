@@ -1,0 +1,39 @@
+name = "Proofs"
+version = "0.1.0"
+defaultTargets = ["Proofs", "Bridge", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+# Pinned to the Mathlib tag that matches lean-toolchain. Bump both together.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# Naganori Yamaguchi's ClassFieldTheory (Apache-2.0), pinned to a full commit. Used only by
+# Bridge/, to prove the two class-field laws. Same Lean and Mathlib pin as this project.
+[[require]]
+name = "Nyll"
+git = "https://github.com/n-yamaguchi-0729/ClassFieldTheory"
+rev = "dd6dad148c10d51f94b4d1972d89a4fcaff89314"
+
+# The proof development: the import closure of the three theorems (1,902 modules).
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]
+
+# The two class-field laws, from ClassFieldTheory.
+[[lean_lib]]
+name = "Bridge"
+globs = ["Bridge.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

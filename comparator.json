@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GeneralizedFermatFamily.no_primitive_solution",
+    "GeneralizedFermatFamily.beal",
+    "GeneralizedFermatFamily.q_dvd_abc"
+  ],
+  "definition_names": [
+    "GeneralizedFermatFamily.pairs"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
