@@ -21,6 +21,7 @@ authors:
   - given-names: Thor
     family-names: Matthiasson
 license: Apache-2.0
+doi: "10.5281/zenodo.25366926"
 repository-code: "https://github.com/Thormatt/generalized-fermat-family"
 keywords:
   - Lean 4
